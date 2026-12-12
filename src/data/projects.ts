@@ -8,6 +8,14 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: "Trip-Planning Server",
+    featured: true,
+    stack: ["Java", "Spring Boot", "JUnit", "Postman", "GitHub Actions"],
+    description:
+      "A REST API for planning trips, built in a 5-person Scrum team for Colorado State's Software Engineering course. It calculates geographic distances, builds tours and searches places. Every pull request is peer-reviewed, and merges deploy through CI/CD after passing JUnit, Mockito and Postman tests.",
+    links: [],
+  },
+  {
     title: "Assembler & Virtual Machine",
     featured: true,
     stack: ["C", "Assembly"],
@@ -21,17 +29,9 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "Trip-Planning Server",
-    featured: true,
-    stack: ["Java", "Spring Boot", "JUnit", "GitHub Actions"],
-    description:
-      "A REST API for planning trips, built in a 5-person Scrum team for Colorado State's Software Engineering course. It calculates geographic distances, builds tours and searches places. Every pull request is peer-reviewed, and merges deploy through CI/CD after passing JUnit, Mockito and Postman tests.",
-    links: [],
-  },
-  {
     title: "Habit Bingo (WIP)",
     featured: true,
-    stack: ["SvelteKit", "TypeScript", "PostgreSQL", "Claude Code"],
+    stack: ["SvelteKit", "TypeScript", "PostgreSQL", "Claude Code", "Vercel", "Neon"],
     description:
       "A monthly habit-tracking bingo game for friend groups, live in production with 8 tagged releases. Built test-first with Claude Code using design specs, milestone plans and architecture decision records, with Google OAuth, rate-limited sign-in and 79 Vitest and Playwright test files running in GitHub Actions CI.",
     links: [
@@ -43,15 +43,14 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "A1 Wildwater Website (WIP)",
-    stack: ["Astro", "TypeScript", "Tailwind CSS", "DaisyUI"],
+    title: "Kitty Connection",
+    stack: ["React", "Ruby on Rails", "Material UI"],
     description:
-      "A modern website for the A1 Wildwater team, built with Astro and TypeScript. Features a responsive design with Tailwind CSS and DaisyUI components.",
+      "A full-stack cat-adoption app where users browse shelters and cats and apply to adopt, limited to one application per cat. Includes BCrypt authentication and Action Mailer emails. My Flatiron School capstone.",
     links: [
-      { label: "Live site", href: "https://zachatorcodes.github.io/a1wildwater" },
       {
         label: "Code",
-        href: "https://github.com/ZachatorCodes/a1wildwater",
+        href: "https://github.com/ZachatorCodes/kitty-connection",
       },
     ],
   },
@@ -62,16 +61,19 @@ export const projects: Project[] = [
       "A group-built C++ billing system backed by PostgreSQL through libpq, with dependencies managed by CMake and vcpkg.",
     links: [],
   },
-
   {
-    title: "Kitty Connection",
-    stack: ["React", "Ruby on Rails", "Material UI"],
+    title: "A1 Wildwater Website (WIP)",
+    stack: ["Astro", "TypeScript", "Tailwind CSS", "DaisyUI"],
     description:
-      "A full-stack cat-adoption app where users browse shelters and cats and apply to adopt, limited to one application per cat. Includes BCrypt authentication and Action Mailer emails. My Flatiron School capstone.",
+      "A modern website for the A1 Wildwater team, built with Astro and TypeScript. Features a responsive design with Tailwind CSS and DaisyUI components.",
     links: [
       {
+        label: "Live site",
+        href: "https://zachatorcodes.github.io/a1wildwater",
+      },
+      {
         label: "Code",
-        href: "https://github.com/ZachatorCodes/kitty-connection",
+        href: "https://github.com/ZachatorCodes/a1wildwater",
       },
     ],
   },
@@ -91,7 +93,7 @@ export const projects: Project[] = [
     title: "Action Runner",
     stack: ["JavaScript", "Three.js", "Claude"],
     description:
-      "A parkour and exploration browser game built with a tutoring student by prompting Claude, used to teach how to plan, prompt and debug with AI. Plays on desktop and mobile.",
+      "A parkour and exploration browser game created during tutoring sessions with a student by prompting Claude. Used to teach how to plan, prompt, and debug with AI. Plays on desktop and mobile.",
     links: [
       {
         label: "Live site",
@@ -101,13 +103,13 @@ export const projects: Project[] = [
   },
   {
     title: "Steam Sale Finder",
-    stack: ["React", "TypeScript", "Tailwind CSS", "DaisyUI"],
+    stack: ["JavaScript", "HTML", "CSS"],
     description:
-      "Finds games on sale using CheapShark's public API. My first JavaScript projects.",
+      "Finds Steam games on sale from multiple different vendors using CheapShark's public API. My first ever JavaScript project.",
     links: [
       {
         label: "Live site",
-        href: "https://zachatorcodes.github.io/steam-sales/",
+        href: "https://zachatorcodes.github.io/steam-sale-finder/",
       },
     ],
   },
