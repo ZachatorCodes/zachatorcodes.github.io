@@ -4,7 +4,7 @@ Hey all, Zach here! I'm a Computer Science at Colorado State University, with an
 
 ### Work and teaching
 
-I'm currently rebuilding A1 Wildwater's website in Astro as their part-time web developer. I've taught more than 300 STEM lessons in programming, game development and web development to students aged 8 to 18, and I was a teaching assistant for Computer Architecture at Front Range.
+I'm currently rebuilding A1 Wildwater's website in Astro as their part-time web developer. I've taught more than 150 STEM lessons in programming, game development and web development to students aged 8 to 18, and I was a teaching assistant for Computer Architecture at Front Range.
 
 ### Outside of code
 
