@@ -1,39 +1,79 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 @plugin "daisyui" {
-  themes: babyblue;
+  themes: trailhead;
 }
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  /* Muted text color from the Trailhead mockup */
+  --color-muted: #62695f;
+}
+
+/* Trailhead (light): warm stone neutrals, forest-teal primary, amber accent */
 @plugin "daisyui/theme" {
-  name: "babyblue";
+  name: "trailhead";
   default: true;
   prefersdark: true;
   color-scheme: "light";
-  --color-base-100: oklch(97% 0.013 236.62);
-  --color-base-200: oklch(95% 0.026 236.824);
-  --color-base-300: oklch(90% 0.058 230.902);
-  --color-base-content: oklch(39% 0.09 240.876);
-  --color-primary: oklch(82% 0.111 230.318);
-  --color-primary-content: oklch(27% 0.072 132.109);
-  --color-secondary: oklch(78% 0.115 274.713);
-  --color-secondary-content: oklch(27% 0.072 132.109);
-  --color-accent: oklch(92% 0.003 48.717);
-  --color-accent-content: oklch(26% 0.079 36.259);
-  --color-neutral: oklch(39% 0.09 240.876);
-  --color-neutral-content: oklch(97% 0.013 236.62);
-  --color-info: oklch(70% 0.165 254.624);
-  --color-info-content: oklch(28% 0.091 267.935);
-  --color-success: oklch(59% 0.145 163.225);
-  --color-success-content: oklch(27% 0.046 192.524);
-  --color-warning: oklch(75% 0.183 55.934);
-  --color-warning-content: oklch(26% 0.079 36.259);
-  --color-error: oklch(70% 0.191 22.216);
-  --color-error-content: oklch(25% 0.092 26.042);
-  --radius-selector: 0.25rem;
-  --radius-field: 0.5rem;
-  --radius-box: 1rem;
-  --size-selector: 0.21875rem;
+  --color-base-100: #fffdf9;
+  --color-base-200: #f5f1ea;
+  --color-base-300: #e5ddd0;
+  --color-base-content: #24302b;
+  --color-primary: #1f6f5c;
+  --color-primary-content: #ffffff;
+  --color-secondary: #2f6690;
+  --color-secondary-content: #ffffff;
+  --color-accent: #e0a33a;
+  --color-accent-content: #3a2a0c;
+  --color-neutral: #1d2723;
+  --color-neutral-content: #e7e2d7;
+  --color-info: #2f6690;
+  --color-info-content: #ffffff;
+  --color-success: #3f7d3a;
+  --color-success-content: #ffffff;
+  --color-warning: #d98e21;
+  --color-warning-content: #3a2a0c;
+  --color-error: #b9442f;
+  --color-error-content: #ffffff;
+  --radius-selector: 1rem;
+  --radius-field: 2rem;
+  --radius-box: 0.875rem;
+  --size-selector: 0.25rem;
   --size-field: 0.25rem;
-  --border: 1.5px;
+  --border: 1px;
   --depth: 0;
   --noise: 0;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Markdown prose (About, Resume) follows the theme colors */
+.prose {
+  --tw-prose-body: var(--color-base-content);
+  --tw-prose-headings: var(--color-base-content);
+  --tw-prose-lead: var(--color-base-content);
+  --tw-prose-links: var(--color-primary);
+  --tw-prose-bold: var(--color-base-content);
+  --tw-prose-counters: color-mix(in oklab, var(--color-base-content) 60%, transparent);
+  --tw-prose-bullets: color-mix(in oklab, var(--color-primary) 60%, transparent);
+  --tw-prose-hr: var(--color-base-300);
+  --tw-prose-quotes: var(--color-base-content);
+  --tw-prose-quote-borders: var(--color-accent);
+  --tw-prose-captions: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+  --tw-prose-code: var(--color-base-content);
+  --tw-prose-pre-code: var(--color-neutral-content);
+  --tw-prose-pre-bg: var(--color-neutral);
+  --tw-prose-th-borders: var(--color-base-300);
+  --tw-prose-td-borders: var(--color-base-300);
 }
