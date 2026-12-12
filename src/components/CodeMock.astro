@@ -1,23 +1,13 @@
 ---
-const lines = [
-  "Hello there 👋",
-  "",
-  "My name is Zach Schwartz",
-  "and I am a...",
-  "",
-];
-const textClass = "text-sm md:text-lg xl:text-3xl";
+const lineNumber = "mr-4 inline-block w-4 text-right opacity-45 select-none";
 ---
 
 <div
-  class="mockup-code w-80/100 sm:w-50/100 xl:w-50/100 shadow-xs sm:shadow-2xl sm:ml-3 xl:ml-5"
+  class="mt-8 overflow-x-auto rounded-box bg-neutral px-5 py-4 font-mono text-sm leading-relaxed text-neutral-content md:text-base"
 >
-  {
-    lines.map((line, i) => (
-      <pre data-prefix={i + 1} class={textClass} set:text={line} />
-    ))
-  }
-  <pre id="animated-text" data-prefix="6" class={textClass}></pre>
+  <pre><span class={lineNumber}>1</span>const zach = &#123;</pre>
+  <pre><span class={lineNumber}>2</span>  role: "<span id="animated-text" class="text-accent"></span>",</pre>
+  <pre><span class={lineNumber}>3</span>&#125;;</pre>
 </div>
 
 <style>
