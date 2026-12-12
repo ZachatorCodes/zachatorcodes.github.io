@@ -15,7 +15,8 @@ export const projects: Project[] = [
     title: "Habit Bingo (WIP)",
     featured: true,
     image: "habit-bingo.png",
-    imageAlt: "Habit Bingo's monthly bingo board",
+    imageAlt:
+      "Habit Bingo dashboard: a 3-by-3 bingo card of monthly habits next to a list of habits to check off today and this week",
     stack: ["SvelteKit", "TypeScript", "PostgreSQL", "Claude Code", "Vercel", "Neon"],
     description:
       "A monthly habit-tracking bingo game for friend groups, live in production with 8 tagged releases. Built test-first with Claude Code using design specs, milestone plans and architecture decision records, with Google OAuth, rate-limited sign-in and 75+ Vitest and Playwright test files running in GitHub Actions CI.",
@@ -31,6 +32,8 @@ export const projects: Project[] = [
     title: "Trip-Planning Server",
     featured: true,
     image: "trip-planning-server.png",
+    imageAlt:
+      "Trip-planning app showing a route drawn across a map of the United States, above a list of stops with the distance of each leg and the running total",
     stack: ["Java", "Spring Boot", "JUnit", "Postman", "GitHub Actions"],
     description:
       "A REST API for planning trips, built in a 5-person Scrum team for Colorado State's Software Engineering course. It calculates geographic distances, builds tours and searches places. Every pull request is peer-reviewed, and merges deploy through CI/CD after passing JUnit, Mockito and Postman tests.",
@@ -40,6 +43,8 @@ export const projects: Project[] = [
     title: "Assembler & Virtual Machine",
     featured: true,
     image: "assembler-vm.png",
+    imageAlt:
+      "Assembly program for the assembler, using MOV, CMP, conditional jump and function call instructions",
     stack: ["C", "Assembly"],
     description:
       "An assembler that encodes assembly code to binary in simulated memory and runs it. Grew over 9 milestones to support conditional jumps, I/O, loops, and functions with parameters and return values.",
