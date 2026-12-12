@@ -13,43 +13,69 @@ const imageSizes =
 
 <section class="mx-auto max-w-6xl px-4 pt-10 pb-10 sm:pt-14">
   <div
-    class="flex flex-col items-center gap-6 text-center sm:flex-row sm:gap-10 sm:text-left"
+    class="flex flex-col items-center gap-6 text-center lg:flex-row lg:justify-center lg:gap-10 lg:text-left"
   >
-    <label class="swap swap-flip flex-none" aria-label="Flip photo">
-      <input type="checkbox" />
-      <div class="swap-off">
-        <Image
-          src={headshot}
-          alt="Zach Schwartz"
-          width={768}
-          quality={90}
-          widths={imageWidths}
-          sizes={imageSizes}
-          loading="eager"
-          class={imageClass}
-        />
+    <div class="relative flex flex-none items-start">
+      <div
+        id="flip-hint"
+        class="pointer-events-none absolute top-0 right-full mr-1 flex flex-col items-start text-primary transition-opacity duration-500"
+        aria-hidden="true"
+      >
+        <span class="font-hand text-2xl leading-none font-bold -rotate-6">
+          <span class="sm:hidden">tap me!</span>
+          <span class="hidden sm:inline">click me!</span>
+        </span>
+        <svg
+          class="mt-1 ml-3"
+          width="70"
+          height="60"
+          viewBox="0 0 70 60"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M18 6 C 10 30, 30 48, 58 48"></path>
+          <path d="M50 40 L 59 48 L 49 55"></path>
+        </svg>
       </div>
-      <div class="swap-on">
-        <Image
-          src={flipHeadshot}
-          alt="Zach Schwartz"
-          width={768}
-          quality={90}
-          widths={imageWidths}
-          sizes={imageSizes}
-          class={imageClass}
-        />
-      </div>
-    </label>
+      <label class="swap swap-flip" aria-label="Flip photo">
+        <input type="checkbox" />
+        <div class="swap-off">
+          <Image
+            src={headshot}
+            alt="Zach Schwartz"
+            width={768}
+            quality={90}
+            widths={imageWidths}
+            sizes={imageSizes}
+            loading="eager"
+            class={imageClass}
+          />
+        </div>
+        <div class="swap-on">
+          <Image
+            src={flipHeadshot}
+            alt="Zach Schwartz"
+            width={768}
+            quality={90}
+            widths={imageWidths}
+            sizes={imageSizes}
+            class={imageClass}
+          />
+        </div>
+      </label>
+    </div>
 
-    <div class="min-w-0 flex-1">
+    <div class="min-w-0 lg:max-w-lg xl:max-w-none">
       <p class="mb-2 font-mono text-sm text-primary">~/hello-world</p>
       <h1
         class="text-3xl leading-tight font-bold tracking-tight text-balance sm:text-4xl md:text-5xl"
       >
         Hi, I'm Zach. I build <span class="text-primary whitespace-nowrap">full-stack apps</span>.
       </h1>
-      <p class="mt-3 max-w-2xl text-lg text-muted">
+      <p class="mx-auto mt-3 max-w-2xl text-lg text-muted lg:mx-0">
         I'm a Computer Science student at Colorado State University and a
         part-time web developer. I ship full-stack apps with tests and CI/CD.
       </p>
@@ -57,7 +83,7 @@ const imageSizes =
         I'm looking for a Summer 2027 software engineering internship.
       </p>
       <div
-        class="mt-5 flex flex-wrap justify-center gap-3 sm:justify-start"
+        class="mt-5 flex flex-wrap justify-center gap-3 lg:justify-start"
       >
         <a href="/resume/" class="btn btn-primary">View my resume</a>
         <a href="/projects/" class="btn border-base-300 bg-base-100"
@@ -73,3 +99,14 @@ const imageSizes =
 
   <CodeMock />
 </section>
+
+<script>
+  // Fade the "flip me!" hint out once the photo has been flipped
+  const toggle = document.querySelector<HTMLInputElement>(".swap-flip input");
+  const hint = document.getElementById("flip-hint");
+  toggle?.addEventListener(
+    "change",
+    () => hint?.classList.add("opacity-0"),
+    { once: true },
+  );
+</script>
