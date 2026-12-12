@@ -33,7 +33,7 @@ export const projects: Project[] = [
     featured: true,
     stack: ["SvelteKit", "TypeScript", "PostgreSQL", "Claude Code", "Vercel", "Neon"],
     description:
-      "A monthly habit-tracking bingo game for friend groups, live in production with 8 tagged releases. Built test-first with Claude Code using design specs, milestone plans and architecture decision records, with Google OAuth, rate-limited sign-in and 79 Vitest and Playwright test files running in GitHub Actions CI.",
+      "A monthly habit-tracking bingo game for friend groups, live in production with 8 tagged releases. Built test-first with Claude Code using design specs, milestone plans and architecture decision records, with Google OAuth, rate-limited sign-in and 75+ Vitest and Playwright test files running in GitHub Actions CI.",
     links: [
       { label: "Live site", href: "https://habit-bingo.app" },
       {
