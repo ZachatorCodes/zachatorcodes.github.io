@@ -2,7 +2,9 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import Stats from "../components/Stats.astro";
+import Now from "../components/Now.astro";
 import FeaturedProjects from "../components/FeaturedProjects.astro";
+import Outdoors from "../components/Outdoors.astro";
 import Contact from "../components/Contact.astro";
 const title = "Home";
 const description = "Zach Schwartz's portfolio website.";
@@ -11,6 +13,8 @@ const description = "Zach Schwartz's portfolio website.";
 <BaseLayout title={title} description={description}>
   <Hero />
   <Stats />
+  <Now />
   <FeaturedProjects />
+  <Outdoors />
   <Contact />
 </BaseLayout>
