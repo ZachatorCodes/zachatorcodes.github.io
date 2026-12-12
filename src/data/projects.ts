@@ -16,7 +16,7 @@ export const projects: Project[] = [
     featured: true,
     image: "habit-bingo.png",
     imageAlt:
-      "Habit Bingo dashboard: a 3-by-3 bingo card of monthly habits next to a list of habits to check off today and this week",
+      "Habit Bingo's Today page: a sidebar menu, a list of habits to check off today and this month, and a 3-by-3 bingo card of monthly habits",
     stack: ["SvelteKit", "TypeScript", "PostgreSQL", "Claude Code", "Vercel", "Neon"],
     description:
       "A monthly habit-tracking bingo game for friend groups, live in production with 8 tagged releases. Built test-first with Claude Code using design specs, milestone plans and architecture decision records, with Google OAuth, rate-limited sign-in and 75+ Vitest and Playwright test files running in GitHub Actions CI.",
@@ -44,7 +44,7 @@ export const projects: Project[] = [
     featured: true,
     image: "assembler-vm.png",
     imageAlt:
-      "Assembly program for the assembler, using MOV, CMP, conditional jump and function call instructions",
+      "The main routine of an assembly program for the assembler: it sets up registers, loops with CMP and JAE, calls three functions with FUN, and ends with HALT",
     stack: ["C", "Assembly"],
     description:
       "An assembler that encodes assembly code to binary in simulated memory and runs it. Grew over 9 milestones to support conditional jumps, I/O, loops, and functions with parameters and return values.",
