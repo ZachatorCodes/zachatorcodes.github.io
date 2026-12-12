@@ -6,7 +6,7 @@ I'm a Computer Science student at Colorado State University (graduating May 2028
 
 Before and alongside software, I've spent years working with people: teaching 150+ programming lessons to students aged 8-18, leading whitewater rafting trips of up to 50 guests, and helping customers at REI. I'm at my best on fast-paced, collaborative teams where I can learn quickly, communicate clearly and build things real people use.
 
-**Currently seeking:** a paid software engineering internship for **Summer 2027** (full-time), or a part-time internship during the school year. Based on Colorado's Front Range (Fort Collins to Denver); open to remote, hybrid or on-site. U.S. citizen.
+**Currently seeking:** a paid software engineering internship for **Summer 2027** (full-time), or a part-time internship during the school year. Based on Colorado's Front Range (Fort Collins to Denver); open to remote, hybrid or on-site.
 
 ---
 
