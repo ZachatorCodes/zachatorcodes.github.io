@@ -4,6 +4,10 @@ export interface Project {
   description: string;
   links: { label: string; href: string }[];
   featured?: boolean;
+  /** Screenshot filename in src/assets/projects/, e.g. "habit-bingo.png" */
+  image?: string;
+  /** Describes the screenshot for screen readers */
+  imageAlt?: string;
 }
 
 export const projects: Project[] = [
