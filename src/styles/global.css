@@ -12,15 +12,15 @@
   --color-muted: #62695f;
 }
 
-/* Trailhead (light): warm stone neutrals, forest-teal primary, amber accent */
+/* Trailhead (light): sandstone neutrals, forest-teal primary, amber accent */
 @plugin "daisyui/theme" {
   name: "trailhead";
   default: true;
   prefersdark: true;
   color-scheme: "light";
-  --color-base-100: #fffdf9;
-  --color-base-200: #f5f1ea;
-  --color-base-300: #e5ddd0;
+  --color-base-100: #f9f4ea;
+  --color-base-200: #ede4d3;
+  --color-base-300: #dccfb8;
   --color-base-content: #24302b;
   --color-primary: #1f6f5c;
   --color-primary-content: #ffffff;
