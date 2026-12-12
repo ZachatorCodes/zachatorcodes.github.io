@@ -21,8 +21,8 @@ const parsed = stats.map((stat) => {
   <ul class="grid grid-cols-2 gap-4 md:grid-cols-4">
     {
       parsed.map((stat) => (
-        <li class="rounded-box border border-base-300 bg-base-100 p-5">
-          <p class="font-display text-3xl font-bold tracking-tight text-primary tabular-nums">
+        <li class="rounded-box border border-base-300 bg-base-100 p-4 sm:p-5">
+          <p class="font-display text-2xl font-bold tracking-tight text-primary tabular-nums sm:text-3xl">
             <span
               aria-hidden="true"
               data-countup={stat.target}
