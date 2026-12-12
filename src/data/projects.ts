@@ -4,12 +4,36 @@ export interface Project {
   description: string;
   links: { label: string; href: string }[];
   featured?: boolean;
+  /** Screenshot filename in src/assets/projects/, e.g. "habit-bingo.png" */
+  image?: string;
+  /** Describes the screenshot for screen readers */
+  imageAlt?: string;
 }
 
 export const projects: Project[] = [
   {
+    title: "Habit Bingo (WIP)",
+    featured: true,
+    image: "habit-bingo.png",
+    imageAlt:
+      "Habit Bingo's Today page: a sidebar menu, a list of habits to check off today and this month, and a 3-by-3 bingo card of monthly habits",
+    stack: ["SvelteKit", "TypeScript", "PostgreSQL", "Claude Code", "Vercel", "Neon"],
+    description:
+      "A monthly habit-tracking bingo game for friend groups, live in production with 8 tagged releases. Built test-first with Claude Code using design specs, milestone plans and architecture decision records, with Google OAuth, rate-limited sign-in and 75+ Vitest and Playwright test files running in GitHub Actions CI.",
+    links: [
+      { label: "Live site", href: "https://habit-bingo.app" },
+      {
+        label: "Code",
+        href: "https://github.com/ZachatorCodes/habit-bingo-v2",
+      },
+    ],
+  },
+  {
     title: "Trip-Planning Server",
     featured: true,
+    image: "trip-planning-server.png",
+    imageAlt:
+      "Trip-planning app showing a route drawn across a map of the United States, above a list of stops with the distance of each leg and the running total",
     stack: ["Java", "Spring Boot", "JUnit", "Postman", "GitHub Actions"],
     description:
       "A REST API for planning trips, built in a 5-person Scrum team for Colorado State's Software Engineering course. It calculates geographic distances, builds tours and searches places. Every pull request is peer-reviewed, and merges deploy through CI/CD after passing JUnit, Mockito and Postman tests.",
@@ -18,6 +42,9 @@ export const projects: Project[] = [
   {
     title: "Assembler & Virtual Machine",
     featured: true,
+    image: "assembler-vm.png",
+    imageAlt:
+      "The main routine of an assembly program for the assembler: it sets up registers, loops with CMP and JAE, calls three functions with FUN, and ends with HALT",
     stack: ["C", "Assembly"],
     description:
       "An assembler that encodes assembly code to binary in simulated memory and runs it. Grew over 9 milestones to support conditional jumps, I/O, loops, and functions with parameters and return values.",
@@ -25,20 +52,6 @@ export const projects: Project[] = [
       {
         label: "Code",
         href: "https://github.com/ZachatorCodes/csc2025-assembler",
-      },
-    ],
-  },
-  {
-    title: "Habit Bingo (WIP)",
-    featured: true,
-    stack: ["SvelteKit", "TypeScript", "PostgreSQL", "Claude Code", "Vercel", "Neon"],
-    description:
-      "A monthly habit-tracking bingo game for friend groups, live in production with 8 tagged releases. Built test-first with Claude Code using design specs, milestone plans and architecture decision records, with Google OAuth, rate-limited sign-in and 79 Vitest and Playwright test files running in GitHub Actions CI.",
-    links: [
-      { label: "Live site", href: "https://habit-bingo.app" },
-      {
-        label: "Code",
-        href: "https://github.com/ZachatorCodes/habit-bingo-v2",
       },
     ],
   },

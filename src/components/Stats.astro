@@ -1,0 +1,87 @@
+---
+const stats = [
+  { value: "4+", label: "years building software" },
+  { value: "75+", label: "test files in a live production app" },
+  { value: "150+", label: "programming lessons taught" },
+  { value: "600+", label: "miles of whitewater guided" },
+];
+
+// Split "1,000+" into the number to count up to (1000) and what follows it ("+")
+const parsed = stats.map((stat) => {
+  const match = stat.value.match(/^([\d,]+)(.*)$/);
+  return {
+    ...stat,
+    target: match ? Number(match[1].replace(/,/g, "")) : null,
+    suffix: match ? match[2] : "",
+  };
+});
+---
+
+<section class="mx-auto max-w-6xl px-4 pb-10" aria-label="Highlights">
+  <ul class="grid grid-cols-2 gap-4 md:grid-cols-4">
+    {
+      parsed.map((stat) => (
+        <li class="rounded-box border border-base-300 bg-base-100 p-4 sm:p-5">
+          <p class="font-display text-2xl font-bold tracking-tight text-primary tabular-nums sm:text-3xl">
+            <span
+              aria-hidden="true"
+              data-countup={stat.target}
+              data-suffix={stat.suffix}
+            >
+              {stat.value}
+            </span>
+            <span class="sr-only">{stat.value}</span>
+          </p>
+          <p class="mt-1 text-sm text-balance text-muted">{stat.label}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<script>
+  const DURATION_MS = 1800;
+
+  const numbers = document.querySelectorAll<HTMLElement>("[data-countup]");
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  // Without JavaScript, or with reduced motion, the final values stay as rendered
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    const format = new Intl.NumberFormat("en-US");
+
+    const countUp = (el: HTMLElement) => {
+      const target = Number(el.dataset.countup);
+      const suffix = el.dataset.suffix ?? "";
+      let start: number | undefined;
+
+      const step = (now: number) => {
+        start ??= now; // start the clock on the first frame so progress never goes negative
+        const progress = Math.min((now - start) / DURATION_MS, 1);
+        const eased = 1 - Math.pow(1 - progress, 3); // ease-out: fast start, gentle finish
+        el.textContent = format.format(Math.round(target * eased)) + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+      };
+
+      requestAnimationFrame(step);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          countUp(entry.target as HTMLElement);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.5 },
+    );
+
+    numbers.forEach((el) => {
+      if (!el.dataset.countup) return;
+      el.textContent = "0" + (el.dataset.suffix ?? "");
+      observer.observe(el);
+    });
+  }
+</script>

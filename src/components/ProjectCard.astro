@@ -1,16 +1,54 @@
 ---
+import { Image } from "astro:assets";
 import type { Project } from "../data/projects";
 
 interface Props {
   project: Project;
+  /** Show the project's screenshot, if it has one. Off by default. */
+  showImage?: boolean;
 }
 
-const { project } = Astro.props;
+const { project, showImage = false } = Astro.props;
+
+// Screenshots live in src/assets/projects/. A project names its file with `image`.
+const screenshots = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/projects/*.{png,jpg,jpeg,webp,avif}",
+);
+const loadScreenshot =
+  showImage && project.image
+    ? screenshots[`../assets/projects/${project.image}`]
+    : undefined;
+const screenshot = loadScreenshot ? (await loadScreenshot()).default : undefined;
+
+// While the file is missing, show where it goes, but only on the local dev server
+const showPlaceholder =
+  showImage && project.image && !screenshot && import.meta.env.DEV;
 ---
 
 <article
   class="card border border-base-300 bg-base-100 transition-colors hover:border-primary/40"
 >
+  {
+    screenshot && (
+      <figure class="border-b border-base-300">
+        <Image
+          src={screenshot}
+          alt={project.imageAlt ?? `Screenshot of ${project.title}`}
+          widths={[400, 600, 800, 1200]}
+          sizes="(min-width: 1152px) 360px, (min-width: 768px) 33vw, 100vw"
+          class="aspect-video w-full object-cover object-top"
+        />
+      </figure>
+    )
+  }
+  {
+    showPlaceholder && (
+      <figure class="flex aspect-video flex-col items-center justify-center gap-1 border-b border-dashed border-base-300 bg-base-200 px-4 text-center text-sm text-muted">
+        <span class="font-medium">Screenshot goes here</span>
+        <code class="font-mono text-xs">src/assets/projects/{project.image}</code>
+      </figure>
+    )
+  }
   <div class="card-body gap-3">
     <h3 class="card-title text-lg font-semibold">{project.title}</h3>
     <div class="flex flex-wrap gap-1">

@@ -2,9 +2,9 @@
 
 Fort Collins, Colorado · [zachatorcodes@gmail.com](mailto:zachatorcodes@gmail.com) · [linkedin.com/in/zachatorcodes](https://www.linkedin.com/in/zachatorcodes/) · [github.com/ZachatorCodes](https://github.com/ZachatorCodes)
 
-I'm a Computer Science student at Colorado State University (graduating May 2028) and a paid part-time web developer. I build full-stack applications in JavaScript/TypeScript, Java, C++ and Ruby, and I ship them: my habit-tracking app Habit Bingo is live in production with CI/CD, 79 test files and 8 tagged releases. I work test-first and use **Claude Code** for agentic, spec-driven development, with design specs, implementation plans and architecture decision records.
+I'm a Computer Science student at Colorado State University (graduating May 2028) and a paid part-time web developer. I build full-stack applications in JavaScript/TypeScript, Java, C++ and Ruby, and I ship them: my habit-tracking app Habit Bingo is live in production with CI/CD, 75+ test files and 8 tagged releases. I work test-first and use **Claude Code** for agentic, spec-driven development, with design specs, implementation plans and architecture decision records.
 
-Before and alongside software, I've spent years working with people: teaching 300+ programming lessons to students aged 8-18, leading whitewater rafting trips of up to 50 guests, and helping customers at REI. I'm at my best on fast-paced, collaborative teams where I can learn quickly, communicate clearly and build things real people use.
+Before and alongside software, I've spent years working with people: teaching 150+ programming lessons to students aged 8-18, leading whitewater rafting trips of up to 50 guests, and helping customers at REI. I'm at my best on fast-paced, collaborative teams where I can learn quickly, communicate clearly and build things real people use.
 
 **Currently seeking:** a paid software engineering internship for **Summer 2027** (full-time), or a part-time internship during the school year. Based on Colorado's Front Range (Fort Collins to Denver); open to remote, hybrid or on-site. U.S. citizen.
 
@@ -41,14 +41,14 @@ Before and alongside software, I've spent years working with people: teaching 30
 ### Private / Group STEM Instructor · iD Tech & Black Cat Tutoring
 *Remote · May 2022 - present*
 
-- Taught 300+ lessons to 50+ students aged 8-18 in programming, game development, game design and web development, in groups of up to 10 and one-on-one
+- Taught 150+ lessons to 50+ students aged 8-18 in programming, game development, game design and web development, in groups of up to 10 and one-on-one
 - Founded Black Cat Tutoring (Mar 2025), my own tutoring business, where I design custom curricula and teach students to build with AI, including browser games made with Claude
 - Keep parents and guardians informed with scheduling, regular progress updates and prompt reports of any concerns
 
 ### Whitewater Rafting Guide & Trip Lead · A1 Wildwater
 *Fort Collins, CO · May 2024 - present (Trip Lead since May 2026)*
 
-- Guided 1,000+ river miles on Class IV whitewater, running up to 2 trips a day with up to 7 guests per raft
+- Guided 600+ river miles on Class IV whitewater, running up to 2 trips a day with up to 7 guests per raft
 - As trip lead, run trips of up to 50 guests and 7 guides: safety briefings, logistics, team coordination and rescues
 
 ### Outdoor Sports Sales Specialist · REI

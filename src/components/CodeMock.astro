@@ -1,13 +1,15 @@
 ---
-const lineNumber = "mr-4 inline-block w-4 text-right opacity-45 select-none";
+const lineNumber = "mr-3 inline-block w-4 indent-0 text-right opacity-45 select-none sm:mr-4";
+// Long role words wrap under the code (not under the line numbers) on narrow phones
+const line = "pl-7 -indent-7 whitespace-pre-wrap sm:pl-8 sm:-indent-8";
 ---
 
 <div
-  class="mt-8 overflow-x-auto rounded-box bg-neutral px-5 py-4 font-mono text-sm leading-relaxed text-neutral-content md:text-base"
+  class="mt-8 rounded-box bg-neutral px-4 py-4 font-mono text-xs leading-relaxed text-neutral-content max-[359px]:min-h-[calc(4lh+2rem)] sm:px-5 sm:text-sm md:text-base"
 >
-  <pre><span class={lineNumber}>1</span>const zach = &#123;</pre>
-  <pre><span class={lineNumber}>2</span>  role: "<span id="animated-text" class="text-accent"></span>",</pre>
-  <pre><span class={lineNumber}>3</span>&#125;;</pre>
+  <pre class={line}><span class={lineNumber}>1</span>const zach = &#123;</pre>
+  <pre class={line}><span class={lineNumber}>2</span>  role: "<span id="animated-text" class="text-accent"></span>",</pre>
+  <pre class={line}><span class={lineNumber}>3</span>&#125;;</pre>
 </div>
 
 <style>
