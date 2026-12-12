@@ -20,7 +20,6 @@ export interface Role {
   /** Optional extra detail shown after the location */
   note?: string;
   bullets: string[];
-  tags?: string[];
 }
 
 export const experience: Role[] = [
@@ -33,7 +32,6 @@ export const experience: Role[] = [
       "Rebuilding the company's WordPress website from scratch in Astro and TypeScript, optimized for SEO, GEO (generative-engine optimization) and AEO (answer-engine optimization) to grow online bookings",
       "Audited the existing site, redesigned navigation and booking flows around the FareHarbor booking integration, and planned permanent redirects to preserve search rankings",
     ],
-    tags: ["Astro", "TypeScript", "SEO / GEO / AEO"],
   },
   {
     title: "Computer Science Teaching Assistant",
@@ -44,7 +42,6 @@ export const experience: Role[] = [
       "Helped about 20 Computer Architecture students build and debug their C assembler projects",
       "Led some of the class lessons",
     ],
-    tags: ["C", "Assembly"],
   },
   {
     title: "Private / Group STEM Instructor",
@@ -129,12 +126,4 @@ export const awards = [
   "Nominee, Anderson Award, REI (2026)",
   "CSU Green & Gold Scholarship, Colorado State University",
   "Associate of Science with Honors, Front Range Community College (2026)",
-];
-
-export const activities: { role?: string; text: string }[] = [
-  {
-    role: "Secretary",
-    text: "Northern Colorado Grotto, a chapter of the National Speleological Society (Sep 2023 – present)",
-  },
-  { text: "Member, National Speleological Society" },
 ];
