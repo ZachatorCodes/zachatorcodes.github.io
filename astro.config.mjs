@@ -22,6 +22,14 @@ export default defineConfig({
     },
     {
       provider: fontProviders.fontsource(),
+      name: "Caveat",
+      cssVariable: "--font-caveat",
+      weights: ["400 700"],
+      styles: ["normal"],
+      fallbacks: ["cursive"],
+    },
+    {
+      provider: fontProviders.fontsource(),
       name: "JetBrains Mono",
       cssVariable: "--font-jetbrains-mono",
       weights: ["100 800"],
