@@ -1,0 +1,54 @@
+---
+import { Image } from "astro:assets";
+import type { Photo } from "../data/about";
+
+interface Props {
+  photo: Photo;
+  /** Passed to <Image> so the browser picks the right file size */
+  sizes: string;
+  /** Largest width to generate, in pixels */
+  width: number;
+  class?: string;
+}
+
+const { photo, sizes, width, class: className } = Astro.props;
+const widths = [width / 2, width].map(Math.round);
+---
+
+<div
+  class:list={[
+    "relative overflow-hidden rounded-box",
+    !photo.src && "border-2 border-dashed border-base-300 bg-base-200",
+    className,
+  ]}
+>
+  {
+    photo.src ? (
+      <Image
+        src={photo.src}
+        alt={photo.alt}
+        width={width}
+        widths={widths}
+        sizes={sizes}
+        quality={80}
+        class="absolute inset-0 size-full object-cover"
+      />
+    ) : (
+      // Placeholder until a photo is added in src/data/about.ts
+      <div class="absolute inset-0 flex items-center justify-center text-base-content/35" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="size-[clamp(1.5rem,18%,2.5rem)]"
+        >
+          <path d="M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2" />
+          <path d="M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+        </svg>
+      </div>
+    )
+  }
+</div>
