@@ -27,12 +27,12 @@ export interface Photo {
 // The first photo is the large tile beside the favorites card; the other five
 // make up the row underneath.
 export const photos: Photo[] = [
-  { caption: "Rafting", src: rafting, alt: "" },
-  { caption: "Kayaking", src: kayaking, alt: "" },
-  { caption: "Climbing", src: climbing, alt: "" },
-  { caption: "Saxophone", src: sax, alt: "" },
-  { caption: "Caving", src: caving, alt: "" },
-  { caption: "Snowboarding", src: snowboarding, alt: "" },
+  { caption: "Rafting", src: rafting, alt: "A yellow raft full of paddlers in helmets and life jackets crashing through whitewater past a large boulder" },
+  { caption: "Kayaking", src: kayaking, alt: "A paddler in a green inflatable kayak punching through a churning whitewater rapid" },
+  { caption: "Climbing", src: climbing, alt: "A smiling climber in a helmet and sunglasses takes a selfie on a rope, high above a turquoise lake and pine forest" },
+  { caption: "Saxophone", src: sax, alt: "A jazz trio playing in a living room: an alto saxophonist in front, with an upright bassist and a second saxophonist beside a Jazz Night sign" },
+  { caption: "Caving", src: caving, alt: "A caver in a helmet and muddy coveralls pulling along a rope through a dark, narrow cave passage" },
+  { caption: "Snowboarding", src: snowboarding, alt: "A snowboarder in a blue jacket catching air off a snowy ridge above a pine forest" },
 ];
 
 // Leave a value empty to show a placeholder; delete a row to hide it.
