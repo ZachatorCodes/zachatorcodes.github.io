@@ -1,7 +1,8 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PhotoTile from "../components/PhotoTile.astro";
-import { intro, photos, favorites } from "../data/about";
+import { intro, portrait, photos, favorites } from "../data/about";
 
 const title = "About";
 const description =
@@ -12,18 +13,60 @@ const [hero, ...strip] = photos;
 
 <BaseLayout title={title} description={description}>
   <div class="mx-auto max-w-6xl px-4 pt-8 pb-12 sm:pt-12">
-    <header>
-      <p class="font-mono text-sm text-primary">~/about</p>
-      <h1 class="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">Off the keyboard</h1>
-      <p class="mt-3 max-w-xl text-lg leading-relaxed text-balance text-muted">{intro}</p>
+    <!-- Intro beside a round portrait, centered on the page from lg up. Below lg
+         there isn't room for both on one row, so the portrait is hidden. -->
+    <header class="mx-auto lg:flex lg:w-fit lg:items-center lg:gap-24">
+      <div class="max-w-2xl min-w-0">
+        <p class="font-mono text-sm text-primary">~/about</p>
+        <h1 class="mt-1 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">Away from keyboard</h1>
+        <p class="mt-3 text-lg leading-relaxed text-pretty text-muted">{intro}</p>
+      </div>
+
+      <div class="relative hidden flex-none lg:block">
+        <div class="size-44 overflow-hidden rounded-full border-4 border-base-100 ring-2 ring-primary">
+          <Image
+            src={portrait.src}
+            alt={portrait.alt}
+            width={1200}
+            widths={[600, 1200]}
+            sizes="336px"
+            loading="lazy"
+            quality={80}
+            style={{ transform: `scale(${portrait.zoom})`, transformOrigin: portrait.focus }}
+            class="size-full object-cover"
+          />
+        </div>
+        <!-- Handwritten note off the photo's top-left, with the same curved
+             arrow as the homepage's "click me!" note -->
+        <div
+          class="pointer-events-none absolute top-0 right-full mr-2 flex flex-col items-start text-primary"
+          aria-hidden="true"
+        >
+          <span class="font-hand text-2xl leading-none font-bold whitespace-nowrap -rotate-6">that's me!</span>
+          <svg
+            class="mt-1 ml-3"
+            width="70"
+            height="60"
+            viewBox="0 0 70 60"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M18 6 C 10 30, 30 48, 58 48"></path>
+            <path d="M50 40 L 59 48 L 49 55"></path>
+          </svg>
+        </div>
+      </div>
     </header>
 
     <!-- Big photo beside the favorites card; stacked on phones -->
-    <div class="mt-8 grid gap-3 md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] md:gap-4">
+    <div class="mt-8 grid gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
       <PhotoTile
         photo={hero}
         width={1400}
-        sizes="(min-width: 1152px) 690px, (min-width: 768px) 60vw, 100vw"
+        sizes="(min-width: 1152px) 690px, (min-width: 1024px) 60vw, (min-width: 768px) 50vw, 100vw"
         class="aspect-[4/3] md:aspect-auto md:min-h-72"
       />
 
@@ -37,36 +80,39 @@ const [hero, ...strip] = photos;
           <h2 id="favorites-heading" class="text-xl font-bold">Favorites</h2>
         </div>
 
-        <dl class="mt-4 grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2.5">
+        <!-- Each row: label, a dotted leader line that fills the gap, then the
+             answer aligned right -->
+        <dl class="mt-4 space-y-2.5">
           {
             favorites.map(({ label, value }) => (
-              <>
-                <dt class="font-mono text-sm text-primary">{label}</dt>
-                <dd>
+              <div class="flex items-baseline gap-2">
+                <dt class="flex flex-1 items-baseline gap-2 font-mono text-sm whitespace-nowrap text-primary after:min-w-4 after:flex-1 after:border-b-2 after:border-dotted after:border-base-content/20 after:content-['']">
+                  {label}
+                </dt>
+                <dd class="text-right">
                   {value ? (
                     value
                   ) : (
                     <span class="rounded-field bg-accent/20 px-1.5 text-sm text-muted">Coming soon</span>
                   )}
                 </dd>
-              </>
+              </div>
             ))
           }
         </dl>
       </aside>
     </div>
 
-    <!-- Row of five. On phones: two wide photos over three squares, so both rows
-         are full. From sm up: one row of five squares. -->
-    <ul class="mt-3 grid grid-cols-6 gap-3 sm:grid-cols-5 md:mt-4 md:gap-4">
+    <!-- Row of four squares: 2 × 2 on phones, one row from sm up -->
+    <ul class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4 md:mt-4 md:gap-4">
       {
-        strip.map((photo, i) => (
-          <li class:list={[i < 2 ? "col-span-3" : "col-span-2", "sm:col-span-1"]}>
+        strip.map((photo) => (
+          <li>
             <PhotoTile
               photo={photo}
               width={600}
-              sizes={`(min-width: 1152px) 210px, (min-width: 640px) 20vw, ${i < 2 ? "50vw" : "33vw"}`}
-              class:list={[i < 2 ? "aspect-[4/3]" : "aspect-square", "sm:aspect-square"]}
+              sizes="(min-width: 1152px) 276px, (min-width: 640px) 25vw, 50vw"
+              class="aspect-square"
             />
           </li>
         ))
