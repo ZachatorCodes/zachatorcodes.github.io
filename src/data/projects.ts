@@ -1,7 +1,11 @@
 export interface Project {
   title: string;
+  /** Still in progress; shows a "WIP" tag next to the title */
+  wip?: boolean;
   stack: string[];
   description: string;
+  /** One line for the compact cards on the Projects page (non-featured only) */
+  summary?: string;
   links: { label: string; href: string }[];
   featured?: boolean;
   /** Screenshot filename in src/assets/projects/, e.g. "habit-bingo.png" */
@@ -12,7 +16,8 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    title: "Habit Bingo (WIP)",
+    title: "Habit Bingo",
+    wip: true,
     featured: true,
     image: "habit-bingo.png",
     imageAlt:
@@ -57,6 +62,7 @@ export const projects: Project[] = [
   },
   {
     title: "Kitty Connection",
+    summary: "Full-stack cat-adoption app with shelters, applications and email alerts. My Flatiron capstone.",
     stack: ["React", "Ruby on Rails", "Material UI"],
     description:
       "A full-stack cat-adoption app where users browse shelters and cats and apply to adopt, limited to one application per cat. Includes BCrypt authentication and Action Mailer emails. My Flatiron School capstone.",
@@ -69,13 +75,16 @@ export const projects: Project[] = [
   },
   {
     title: "Billing System",
+    summary: "Group-built C++ billing system backed by PostgreSQL.",
     stack: ["C++", "CMake", "PostgreSQL"],
     description:
       "A group-built C++ billing system backed by PostgreSQL through libpq, with dependencies managed by CMake and vcpkg.",
     links: [],
   },
   {
-    title: "A1 Wildwater Website (WIP)",
+    title: "A1 Wildwater Website",
+    wip: true,
+    summary: "A fast, responsive rebuild of a rafting company's website.",
     stack: ["Astro", "TypeScript", "Tailwind CSS", "DaisyUI"],
     description:
       "A modern website for the A1 Wildwater team, built with Astro and TypeScript. Features a responsive design with Tailwind CSS and DaisyUI components.",
@@ -91,7 +100,9 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "Northern Colorado Grotto Website (WIP)",
+    title: "NCG Website",
+    wip: true,
+    summary: "Single-page site for the Northern Colorado Grotto, my caving club, where I serve as secretary.",
     stack: ["React", "React Router", "Tailwind CSS", "DaisyUI"],
     description:
       "A single-page website for the Northern Colorado Grotto, a chapter of the National Speleological Society, where I serve as secretary.",
@@ -104,6 +115,7 @@ export const projects: Project[] = [
   },
   {
     title: "Action Runner",
+    summary: "Parkour browser game built with a student to teach planning, prompting and debugging with AI.",
     stack: ["JavaScript", "Three.js", "Claude"],
     description:
       "A parkour and exploration browser game created during tutoring sessions with a student by prompting Claude. Used to teach how to plan, prompt, and debug with AI. Plays on desktop and mobile.",
@@ -116,6 +128,7 @@ export const projects: Project[] = [
   },
   {
     title: "Steam Sale Finder",
+    summary: "Finds Steam games on sale across vendors. My first JavaScript project.",
     stack: ["JavaScript", "HTML", "CSS"],
     description:
       "Finds Steam games on sale from multiple different vendors using CheapShark's public API. My first ever JavaScript project.",
