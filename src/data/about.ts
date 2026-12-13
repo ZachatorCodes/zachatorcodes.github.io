@@ -37,9 +37,9 @@ export const photos: Photo[] = [
 
 // Leave a value empty to show a placeholder; delete a row to hide it.
 export const favorites: { label: string; value: string }[] = [
-  { label: "River", value: "" },
-  { label: "Ski spot", value: "" },
-  { label: "Climb", value: "" },
-  { label: "Trail snack", value: "" },
-  { label: "Dream trip", value: "" },
+  { label: "River", value: "Cache la Poudre" },
+  { label: "Ski spot", value: "Winter Park / Mary Jane" },
+  { label: "Climbing area", value: "Banff" },
+  { label: "Trail snack", value: "Peanut Butter Trailmix" },
+  { label: "Dream trip", value: "New Zealand" },
 ];
