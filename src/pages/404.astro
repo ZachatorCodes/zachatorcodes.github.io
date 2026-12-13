@@ -1,0 +1,91 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "Page not found";
+const description = "This page doesn't exist or has moved. Head back to Zach Schwartz's homepage.";
+
+// Faint contour lines for the background, drawn on a 1200 × 600 grid
+const contours = [
+  "M-50 520 C 150 450, 330 560, 520 480 S 900 400, 1250 470",
+  "M-50 470 C 160 400, 340 510, 530 430 S 910 350, 1250 420",
+  "M-50 420 C 170 350, 350 460, 540 380 S 920 300, 1250 370",
+  "M-50 370 C 180 300, 360 410, 550 330 S 930 250, 1250 320",
+  "M-50 320 C 190 250, 370 360, 560 280 S 940 200, 1250 270",
+  "M-50 270 C 200 200, 380 310, 570 230 S 950 150, 1250 220",
+  "M-50 220 C 210 150, 390 260, 580 180 S 960 100, 1250 170",
+  "M-50 170 C 220 100, 400 210, 590 130 S 970 50, 1250 120",
+  "M-50 120 C 230 50, 410 160, 600 80 S 980 0, 1250 70",
+  "M-50 70 C 240 0, 420 110, 610 30 S 990 -50, 1250 20",
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="relative isolate grid min-h-[calc(100svh-9.5rem)] place-items-center overflow-hidden px-4 py-16">
+    <!-- Topographic background -->
+    <svg
+      class="absolute inset-0 -z-10 size-full text-base-300"
+      viewBox="0 0 1200 600"
+      preserveAspectRatio="xMidYMid slice"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      aria-hidden="true"
+    >
+      {contours.map((d) => <path d={d} />)}
+    </svg>
+
+    <!-- A dashed trail that wanders across the whole page. The SVG stretches to
+         fill the section (preserveAspectRatio="none") while non-scaling-stroke
+         keeps the line and dashes the same size at every width. It ends at the
+         marker below, placed at the same point: 64% across, 14% down. -->
+    <svg
+      class="absolute inset-0 -z-10 size-full text-primary/70"
+      viewBox="0 0 100 100"
+      preserveAspectRatio="none"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M98 101 C 92 90, 80 97, 70 91 S 50 85, 36 93 S 6 97, 4 81 S 6 57, 3 45 S 5 21, 22 17 S 44 25, 52 13 S 60 9, 64 14"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-dasharray="6 9"
+        vector-effect="non-scaling-stroke"
+      />
+    </svg>
+    <div class="absolute top-[14%] left-[64%] -translate-x-1/2 -translate-y-1/2" aria-hidden="true">
+      <span class="block size-5 rounded-full border-[6px] border-accent bg-base-100 shadow-sm"></span>
+      <span
+        class="absolute top-full left-1/2 mt-1 -rotate-6 font-hand text-2xl font-bold whitespace-nowrap text-primary"
+        >you are here?</span
+      >
+    </div>
+
+    <div class="flex max-w-xl flex-col items-center px-7 text-center md:px-0">
+      <p class="font-mono text-sm text-primary">error 404</p>
+      <h1 class="mt-1 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">Off the map</h1>
+      <p class="mt-4 text-lg leading-relaxed text-pretty text-muted">
+        Looks like this trail washed out. The page you're looking for doesn't exist or has moved.
+      </p>
+      <!-- The arrow is an icon rather than a text character so it centers on the label -->
+      <a href="/" class="btn mt-8 gap-2 btn-primary">
+        <svg
+          class="size-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.25"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14" />
+          <path d="M5 12l6 6" />
+          <path d="M5 12l6 -6" />
+        </svg>
+        Back to home
+      </a>
+    </div>
+  </section>
+</BaseLayout>
